@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Login | BioLink Pro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="state.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#ae7f59",
+                        "secondary": "#5c5f61",
+                        "on-surface-variant": "#47464f",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed-variant": "#444749",
+                        "primary-container": "#1e1b4b",
+                        "on-secondary-container": "#626567",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-container": "#e0e3e5",
+                        "on-primary-container": "#8683ba",
+                        "surface-container": "#e5eeff",
+                        "surface-tint": "#5b598c",
+                        "primary-fixed-dim": "#c4c1fb",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed-variant": "#444173",
+                        "on-primary-fixed": "#181445",
+                        "surface": "#f8f9ff",
+                        "outline": "#787680",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "secondary-fixed": "#e0e3e5",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#160700",
+                        "surface-container-high": "#dce9ff",
+                        "on-surface": "#0b1c30",
+                        "inverse-primary": "#c4c1fb",
+                        "on-tertiary-fixed": "#2e1500",
+                        "tertiary-container": "#371a00",
+                        "background": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "outline-variant": "#c8c5d0",
+                        "on-secondary": "#ffffff",
+                        "primary": "#070235",
+                        "on-tertiary-fixed-variant": "#633e1e",
+                        "surface-dim": "#cbdbf5",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e3dfff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#f1bc91",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-highest": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed": "#ffdcc2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "base": "4px",
+                        "container-max": "640px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .login-card-shadow {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 10px 15px -3px rgba(0,0,0,0.03);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center p-margin-mobile">
+    <!-- Background Atmospheric Element -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-1/2 -left-1/4 w-full h-full bg-surface-container-low rounded-full blur-[120px] opacity-50"></div>
+        <div class="absolute -bottom-1/2 -right-1/4 w-full h-full bg-surface-container-high rounded-full blur-[120px] opacity-30"></div>
+    </div>
+
+    <!-- Login Container -->
+    <main class="w-full max-w-[440px] flex flex-col items-center">
+        <!-- Brand Header -->
+        <header class="mb-stack-lg text-center">
+            <div class="flex items-center justify-center gap-2 mb-stack-sm cursor-pointer" onclick="window.location.href='index.html'">
+                <span class="material-symbols-outlined text-primary text-[32px]">link</span>
+                <h1 class="text-primary font-headline-md text-headline-md font-bold tracking-tight">BioLink Pro</h1>
+            </div>
+            <p class="text-secondary font-body-md text-body-md">Sign in to manage your digital presence</p>
+        </header>
+
+        <!-- Login Card -->
+        <section class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-stack-lg login-card-shadow">
+            <!-- Alert Error -->
+            <div id="error-alert" class="hidden mb-4 p-3 bg-error-container text-on-error-container text-label-md rounded-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">error</span>
+                <span>Username atau password salah. Silakan coba lagi.</span>
+            </div>
+
+            <form class="space-y-stack-md" onsubmit="handleLogin(event)">
+                <!-- Username Input -->
+                <div class="space-y-2">
+                    <label class="block font-label-md text-label-md text-on-surface-variant px-1" for="username">
+                        Username
+                    </label>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] group-focus-within:text-primary transition-colors">person</span>
+                        <input class="w-full pl-10 pr-4 py-3 bg-[#F1F5F9] border-0 rounded-lg text-body-md focus:ring-2 focus:ring-primary-fixed-dim transition-all outline-none text-on-surface" id="username" name="username" placeholder="admin" required="" type="text"/>
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center px-1">
+                        <label class="font-label-md text-label-md text-on-surface-variant" for="password">
+                            Password
+                        </label>
+                        <a class="font-label-sm text-label-sm text-on-primary-fixed-variant hover:text-primary transition-colors" href="#">
+                            Forgot password?
+                        </a>
+                    </div>
+                    <div class="relative group">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px] group-focus-within:text-primary transition-colors">lock</span>
+                        <input class="w-full pl-10 pr-12 py-3 bg-[#F1F5F9] border-0 rounded-lg text-body-md focus:ring-2 focus:ring-primary-fixed-dim transition-all outline-none text-on-surface" id="password" name="password" placeholder="admin" required="" type="password"/>
+                        <button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant transition-colors" onclick="togglePassword()" type="button">
+                            <span class="material-symbols-outlined text-[20px]" id="password-toggle-icon">visibility</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me -->
+                <div class="flex items-center gap-2 px-1 py-1">
+                    <input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" id="remember" name="remember" type="checkbox"/>
+                    <label class="font-label-sm text-label-sm text-secondary" for="remember">Keep me signed in</label>
+                </div>
+
+                <!-- Login Button -->
+                <button class="w-full bg-primary text-on-primary font-label-md text-label-md py-4 rounded-xl hover:bg-on-primary-fixed transition-all active:scale-[0.98] flex items-center justify-center gap-2 shadow-sm" type="submit">
+                    Login to Dashboard
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative my-stack-lg">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-outline-variant/30"></div>
+                </div>
+                <div class="relative flex justify-center text-label-sm">
+                    <span class="bg-surface-container-lowest px-4 text-outline font-label-sm">Or continue with</span>
+                </div>
+            </div>
+
+            <!-- Social Logins -->
+            <div class="grid grid-cols-2 gap-stack-sm">
+                <button onclick="mockSocialLogin('Google')" class="flex items-center justify-center gap-2 py-3 px-4 border border-outline-variant/50 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-surface transition-colors">
+                    <img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEVRdpyOy7CaSLtqkJxBno-ZKB9o-xXKRC1-069VFU0NRefZ5_MlOb6jX_ogb6b_WRe04Mko4Te42ZoW3HXM6sTVRXH3YyPP2BBkEqoqrpUzh-fc33fnXJ8mSydIGOAqDzasxZsKnmPS2okTFlr-GQhH1kLWAfNgDIUtAUwKzeDnE2E6hYo49NdSkLcluZ9V72Xs4bxDZLypxTMJo9CgLk_CgJMwQHxksVVrUSCkVaKAeRgAJRmcAWRBGa2e4foTrhCU8z-FE33umt"/>
+                    Google
+                </button>
+                <button onclick="mockSocialLogin('SSO')" class="flex items-center justify-center gap-2 py-3 px-4 border border-outline-variant/50 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:bg-surface transition-colors">
+                    <span class="material-symbols-outlined text-on-surface-variant">brand_awareness</span>
+                    SSO
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer Links -->
+        <footer class="mt-stack-lg text-center space-y-stack-sm">
+            <p class="text-secondary font-label-md text-label-md">
+                Don't have an account? 
+                <a class="text-primary font-bold hover:underline" href="#">Create a BioLink</a>
+            </p>
+            <div class="flex gap-4 justify-center text-label-sm text-outline">
+                <a class="hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-secondary transition-colors" href="#">Terms of Service</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const state = window.BioLinkState;
+
+        // Redirect if already logged in
+        if (state && state.isLoggedIn()) {
+            window.location.href = "admin.html";
+        }
+
+        // Toggle Password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('password-toggle-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.textContent = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.textContent = 'visibility';
+            }
+        }
+
+        // Handle Login Submission
+        function handleLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById("username").value;
+            const pass = document.getElementById("password").value;
+
+            if (state && state.loginUser(user, pass)) {
+                window.location.href = "admin.html";
+            } else {
+                document.getElementById("error-alert").classList.remove("hidden");
+            }
+        }
+
+        // Mock Social Login
+        function mockSocialLogin(provider) {
+            if (state && state.loginUser(provider + "User", "social_pass")) {
+                window.location.href = "admin.html";
+            }
+        }
+
+        // Subtle entrance animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const main = document.querySelector('main');
+            main.style.opacity = '0';
+            main.style.transform = 'translateY(20px)';
+            main.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            
+            setTimeout(() => {
+                main.style.opacity = '1';
+                main.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

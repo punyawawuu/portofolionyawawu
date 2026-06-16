@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>BioLink Pro - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="state.js"></script>
+    <script>
+        // Enforce Authentication Check
+        if (window.BioLinkState) {
+            window.BioLinkState.checkAuthAndRedirect();
+        }
+    </script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#ae7f59",
+                      "secondary": "#5c5f61",
+                      "on-surface-variant": "#47464f",
+                      "on-background": "#0b1c30",
+                      "on-secondary-fixed-variant": "#444749",
+                      "primary-container": "#1e1b4b",
+                      "on-secondary-container": "#626567",
+                      "inverse-on-surface": "#eaf1ff",
+                      "secondary-container": "#e0e3e5",
+                      "on-primary-container": "#8683ba",
+                      "surface-container": "#e5eeff",
+                      "surface-tint": "#5b598c",
+                      "primary-fixed-dim": "#c4c1fb",
+                      "surface-bright": "#f8f9ff",
+                      "on-primary-fixed-variant": "#444173",
+                      "on-primary-fixed": "#181445",
+                      "surface": "#f8f9ff",
+                      "outline": "#787680",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "secondary-fixed": "#e0e3e5",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary": "#160700",
+                      "surface-container-high": "#dce9ff",
+                      "on-surface": "#0b1c30",
+                      "inverse-primary": "#c4c1fb",
+                      "on-tertiary-fixed": "#2e1500",
+                      "tertiary-container": "#371a00",
+                      "background": "#f8f9ff",
+                      "surface-container-low": "#eff4ff",
+                      "outline-variant": "#c8c5d0",
+                      "on-secondary": "#ffffff",
+                      "primary": "#070235",
+                      "on-tertiary-fixed-variant": "#633e1e",
+                      "surface-dim": "#cbdbf5",
+                      "error": "#ba1a1a",
+                      "primary-fixed": "#e3dfff",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#f1bc91",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-highest": "#d3e4fe",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#191c1e",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "tertiary-fixed": "#ffdcc2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "24px",
+                      "gutter": "16px",
+                      "margin-mobile": "20px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "base": "4px",
+                      "container-max": "640px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .admin-scroll::-webkit-scrollbar { width: 6px; }
+        .admin-scroll::-webkit-scrollbar-track { background: transparent; }
+        .admin-scroll::-webkit-scrollbar-thumb { background: #e0e3e5; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 right-5 bg-primary text-on-primary px-6 py-4 rounded-xl text-label-md shadow-2xl opacity-0 transition-opacity duration-300 pointer-events-none z-50 flex items-center gap-3">
+        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+        <span id="toast-message">Perubahan disimpan!</span>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="hidden md:flex flex-col h-screen p-stack-md gap-stack-md border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-surface-container-highest fixed left-0 top-0 w-64">
+        <div class="px-4 py-2">
+            <span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary-fixed">BioLink Pro</span>
+            <p class="text-label-md font-label-md text-secondary mt-1">Admin Panel</p>
+        </div>
+        <nav class="flex-1 flex flex-col gap-stack-sm mt-stack-lg">
+            <a class="flex items-center gap-stack-sm text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-secondary-container dark:hover:bg-on-secondary-fixed-variant transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="text-label-md font-label-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-stack-sm bg-primary text-on-primary dark:bg-primary-fixed dark:text-on-primary-fixed rounded-lg px-4 py-2 scale-95 transition-transform duration-150" href="#">
+                <span class="material-symbols-outlined" data-icon="link">link</span>
+                <span class="text-label-md font-label-md">Links</span>
+            </a>
+            <a class="flex items-center gap-stack-sm text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-secondary-container dark:hover:bg-on-secondary-fixed-variant transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined" data-icon="palette">palette</span>
+                <span class="text-label-md font-label-md">Appearance</span>
+            </a>
+            <a class="flex items-center gap-stack-sm text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-secondary-container dark:hover:bg-on-secondary-fixed-variant transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                <span class="text-label-md font-label-md">Settings</span>
+            </a>
+        </nav>
+        <div class="flex flex-col gap-stack-sm pt-stack-md border-t border-outline-variant">
+            <a class="flex items-center gap-stack-sm text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-secondary-container transition-all rounded-lg" href="#">
+                <span class="material-symbols-outlined" data-icon="help">help</span>
+                <span class="text-label-md font-label-md">Help</span>
+            </a>
+            <button onclick="handleLogout()" class="flex w-full items-center gap-stack-sm text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-error-container hover:text-error transition-all rounded-lg text-left">
+                <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                <span class="text-label-md font-label-md">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="md:ml-64 flex flex-col min-h-screen">
+        <!-- TopAppBar -->
+        <header class="flex justify-between items-center w-full px-margin-mobile md:px-stack-lg h-16 max-w-container-max mx-auto bg-surface dark:bg-surface-container-lowest sticky top-0 z-30 border-b border-outline-variant/30">
+            <h1 class="text-headline-md font-headline-md font-bold text-primary">Kelola BioLink</h1>
+            <div class="flex items-center gap-stack-md">
+                <button onclick="saveChanges()" class="bg-primary text-on-primary px-stack-md py-2.5 rounded-lg text-label-md font-label-md hover:opacity-90 transition-opacity flex items-center gap-2 shadow-md">
+                    <span class="material-symbols-outlined text-[20px]" data-icon="save">save</span>
+                    Simpan Perubahan
+                </button>
+                <button onclick="handleLogout()" class="md:hidden text-secondary p-2 hover:text-error">
+                    <span class="material-symbols-outlined">logout</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="flex flex-1 flex-col lg:flex-row p-margin-mobile md:p-stack-lg gap-stack-lg max-w-7xl mx-auto w-full">
+            <!-- Editor Column -->
+            <section class="flex-1 space-y-stack-lg">
+                <!-- Profile Section -->
+                <div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant">
+                    <h3 class="text-body-lg font-bold text-primary mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined">person</span>
+                        Profil Informasi
+                    </h3>
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-stack-md">
+                        <div class="relative group shrink-0">
+                            <div class="w-24 h-24 rounded-full bg-surface-container overflow-hidden border-2 border-primary-container">
+                                <img id="profile-avatar-preview" class="w-full h-full object-cover" src=""/>
+                            </div>
+                        </div>
+                        <div class="flex-1 w-full space-y-3">
+                            <div>
+                                <label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Foto Profil URL</label>
+                                <input id="profile-avatar-input" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-2.5 mt-1 focus:ring-2 focus:ring-primary text-body-md font-body-md" type="text" oninput="updatePreview()"/>
+                            </div>
+                            <div>
+                                <label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Judul Profil</label>
+                                <input id="profile-title-input" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-2.5 mt-1 focus:ring-2 focus:ring-primary text-body-md font-body-md" type="text" oninput="updatePreview()"/>
+                            </div>
+                            <div>
+                                <label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Bio Deskripsi</label>
+                                <textarea id="profile-bio-input" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-2.5 mt-1 focus:ring-2 focus:ring-primary text-body-md font-body-md resize-none" rows="2" oninput="updatePreview()"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Link Add/Edit Form -->
+                <div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant">
+                    <h3 id="form-heading" class="text-body-lg font-bold text-primary mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined">add_link</span>
+                        Tambah Tautan Baru
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="hidden" id="link-id-input" value=""/>
+                        <div class="sm:col-span-2">
+                            <label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Judul Tautan</label>
+                            <input id="link-title-input" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-2.5 mt-1 focus:ring-2 focus:ring-primary text-body-md font-body-md" type="text" placeholder="Contoh: Ikuti Kami di Instagram"/>
+                        </div>
+                        <div>
+                            <label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Deskripsi (Sub-judul)</label>
+                            <input id="link-subtitle-input" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-2.5 mt-1 focus:ring-2 focus:ring-primary text-body-md font-body-md" type="text" placeholder="Contoh: Info promo & katalog"/>
+                        </div>
+                        <div>
+                            <label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">URL Tautan</label>
+                            <input id="link-url-input" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-2.5 mt-1 focus:ring-2 focus:ring-primary text-body-md font-body-md" type="text" placeholder="https://instagram.com/akun"/>
+                        </div>
+                        <div>
+                            <label class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Ikon (Material Symbol)</label>
+                            <select id="link-icon-input" class="w-full bg-surface-container-low border-none rounded-lg px-4 py-2.5 mt-1 focus:ring-2 focus:ring-primary text-body-md font-body-md">
+                                <option value="link">Tautan Default (link)</option>
+                                <option value="language">Situs Web (language)</option>
+                                <option value="chat">WhatsApp / Chat (chat)</option>
+                                <option value="photo_camera">Instagram (photo_camera)</option>
+                                <option value="menu_book">Menu Digital (menu_book)</option>
+                                <option value="location_on">Peta / Lokasi (location_on)</option>
+                                <option value="mail">Surel / Email (mail)</option>
+                                <option value="phone">Telepon (phone)</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-4 py-2">
+                            <label class="flex items-center gap-2 cursor-pointer font-label-sm text-secondary uppercase tracking-wider">
+                                <input type="checkbox" id="link-featured-input" class="rounded border-outline-variant text-primary focus:ring-primary"/>
+                                Tampilan Unggulan (Featured)
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer font-label-sm text-secondary uppercase tracking-wider">
+                                <input type="checkbox" id="link-download-input" class="rounded border-outline-variant text-primary focus:ring-primary"/>
+                                File Download
+                            </label>
+                        </div>
+                        <div class="sm:col-span-2 flex justify-end gap-2 pt-2 border-t border-outline-variant/30">
+                            <button id="cancel-btn" onclick="clearForm()" class="hidden px-4 py-2 bg-surface-container text-primary font-label-sm rounded-lg hover:opacity-90">
+                                Batal
+                            </button>
+                            <button id="save-link-btn" onclick="submitLinkForm()" class="px-5 py-2 bg-primary text-on-primary font-label-sm rounded-lg hover:opacity-90 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]">done</span>
+                                Simpan Tautan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Link Items List -->
+                <div class="space-y-stack-md">
+                    <h3 class="text-body-lg font-bold text-primary flex items-center gap-2">
+                        <span class="material-symbols-outlined">toc</span>
+                        Daftar Tautan Aktif
+                    </h3>
+                    <div id="links-list" class="space-y-stack-sm">
+                        <!-- Dynamic Link Items -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview Column -->
+            <aside class="hidden lg:block w-[320px] shrink-0 sticky top-24 h-fit">
+                <div class="text-center mb-stack-md">
+                    <span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">Live Preview</span>
+                </div>
+                <!-- Phone Mockup -->
+                <div class="relative mx-auto border-[12px] border-on-background rounded-[40px] h-[600px] w-full overflow-hidden shadow-2xl bg-surface-bright flex flex-col">
+                    <!-- Notch -->
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-6 bg-on-background rounded-b-2xl z-20"></div>
+                    <!-- Mockup content area -->
+                    <div class="flex-1 overflow-y-auto admin-scroll p-5 flex flex-col items-center pt-8 bg-gradient-to-b from-[#eff4ff] to-[#f8f9ff]">
+                        <!-- Profile Image inside Mockup -->
+                        <div class="w-20 h-20 rounded-full bg-surface-container overflow-hidden border-2 border-primary mt-4 shadow-md">
+                            <img id="mock-avatar" class="w-full h-full object-cover" src=""/>
+                        </div>
+                        <h2 id="mock-title" class="mt-3 text-body-lg font-bold text-primary">Nama Profil</h2>
+                        <p id="mock-bio" class="text-center text-label-md text-secondary mt-1 px-1">Deskripsi bio.</p>
+                        
+                        <!-- Links inside Mockup -->
+                        <div id="mock-links" class="w-full space-y-3 mt-6">
+                            <!-- Dynamic preview links -->
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-stack-lg flex justify-center">
+                    <a href="index.html" target="_blank" class="text-primary font-bold text-label-md flex items-center gap-1 hover:underline">
+                        Lihat Halaman Publik
+                        <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        const state = window.BioLinkState;
+
+        // Current temporary list of links (in memory during edit session)
+        let localLinks = [];
+        let localProfile = {};
+
+        // Load data from state.js
+        function loadData() {
+            if (!state) return;
+            localProfile = state.getProfile();
+            localLinks = state.getLinks();
+
+            // Fill Inputs
+            document.getElementById("profile-avatar-input").value = localProfile.avatar;
+            document.getElementById("profile-title-input").value = localProfile.title;
+            document.getElementById("profile-bio-input").value = localProfile.bio;
+
+            renderLinksList();
+            updatePreview();
+        }
+
+        // Render administrative Links List
+        function renderLinksList() {
+            const listContainer = document.getElementById("links-list");
+            listContainer.innerHTML = "";
+
+            if (localLinks.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-8 bg-surface-container-lowest border border-dashed border-outline-variant rounded-xl text-secondary">
+                        Belum ada tautan. Tambahkan tautan baru di atas.
+                    </div>
+                `;
+                return;
+            }
+
+            localLinks.forEach((link, index) => {
+                const itemHTML = `
+                    <div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex items-center gap-stack-md group hover:border-primary transition-all">
+                        <!-- drag / reorder controllers -->
+                        <div class="flex flex-col text-outline">
+                            <button onclick="moveLink(${index}, -1)" ${index === 0 ? 'disabled class="opacity-20"' : 'class="hover:text-primary"'} title="Pindahkan Ke Atas">
+                                <span class="material-symbols-outlined text-[20px]">keyboard_arrow_up</span>
+                            </button>
+                            <button onclick="moveLink(${index}, 1)" ${index === localLinks.length - 1 ? 'disabled class="opacity-20"' : 'class="hover:text-primary"'} title="Pindahkan Ke Bawah">
+                                <span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-center w-10 h-10 bg-surface-container rounded-full text-primary shrink-0">
+                            <span class="material-symbols-outlined">${link.icon || 'link'}</span>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h4 class="text-body-md font-bold text-primary truncate">${link.title}</h4>
+                                ${link.featured ? '<span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[10px] font-bold">FEATURED</span>' : ''}
+                                ${link.isDownload ? '<span class="bg-secondary-container text-secondary px-2 py-0.5 rounded text-[10px] font-bold">DOWNLOAD</span>' : ''}
+                            </div>
+                            <p class="text-label-md text-secondary truncate">${link.url}</p>
+                        </div>
+
+                        <div class="flex gap-1">
+                            <button onclick="editLink('${link.id}')" class="p-2 hover:bg-surface-container rounded transition-colors text-secondary" title="Edit Tautan">
+                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                            </button>
+                            <button onclick="deleteLink('${link.id}')" class="p-2 hover:bg-error-container hover:text-error rounded transition-colors text-secondary" title="Hapus Tautan">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listContainer.insertAdjacentHTML("beforeend", itemHTML);
+            });
+        }
+
+        // Update Phone Mockup Preview in Real-time
+        function updatePreview() {
+            // Update Profile Values
+            const avatar = document.getElementById("profile-avatar-input").value;
+            const title = document.getElementById("profile-title-input").value;
+            const bio = document.getElementById("profile-bio-input").value;
+
+            document.getElementById("profile-avatar-preview").src = avatar;
+            document.getElementById("mock-avatar").src = avatar;
+            document.getElementById("mock-title").textContent = title || "Nama Profil";
+            document.getElementById("mock-bio").textContent = bio || "Bio deskripsi...";
+
+            // Update Links Preview
+            const mockLinksContainer = document.getElementById("mock-links");
+            mockLinksContainer.innerHTML = "";
+
+            localLinks.forEach(link => {
+                if (link.featured) {
+                    const mockHTML = `
+                        <div class="w-full p-2.5 bg-primary-container rounded-lg flex items-center gap-2 text-left relative overflow-hidden shadow-sm">
+                            <div class="flex items-center justify-center w-8 h-8 bg-on-primary-container rounded text-primary-container shrink-0 z-10">
+                                <span class="material-symbols-outlined text-lg">${link.icon || 'star'}</span>
+                            </div>
+                            <div class="flex-1 min-w-0 z-10">
+                                <h4 class="font-bold text-xs text-on-primary truncate">${link.title}</h4>
+                                <p class="text-[10px] text-on-primary-container truncate">${link.subtitle || ''}</p>
+                            </div>
+                            <span class="material-symbols-outlined text-xs text-on-primary opacity-50 z-10">${link.isDownload ? 'download' : 'open_in_new'}</span>
+                        </div>
+                    `;
+                    mockLinksContainer.insertAdjacentHTML("beforeend", mockHTML);
+                } else {
+                    const mockHTML = `
+                        <div class="w-full flex items-center gap-2 p-2 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+                            <div class="flex items-center justify-center w-7 h-7 bg-surface-container rounded-full text-primary shrink-0">
+                                <span class="material-symbols-outlined text-sm">${link.icon || 'link'}</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <span class="font-bold text-xs block text-primary truncate">${link.title}</span>
+                                <span class="text-[9px] text-secondary block truncate">${link.subtitle || ''}</span>
+                            </div>
+                            <span class="material-symbols-outlined text-xs text-outline-variant">${link.isDownload ? 'download' : 'chevron_right'}</span>
+                        </div>
+                    `;
+                    mockLinksContainer.insertAdjacentHTML("beforeend", mockHTML);
+                }
+            });
+        }
+
+        // submit form (Add or Edit link)
+        function submitLinkForm() {
+            const id = document.getElementById("link-id-input").value;
+            const title = document.getElementById("link-title-input").value.trim();
+            const subtitle = document.getElementById("link-subtitle-input").value.trim();
+            const url = document.getElementById("link-url-input").value.trim();
+            const icon = document.getElementById("link-icon-input").value;
+            const featured = document.getElementById("link-featured-input").checked;
+            const isDownload = document.getElementById("link-download-input").checked;
+
+            if (!title || !url) {
+                showToastMessage("Judul dan URL tautan wajib diisi!");
+                return;
+            }
+
+            if (id) {
+                // Edit existing link
+                const index = localLinks.findIndex(l => l.id === id);
+                if (index !== -1) {
+                    localLinks[index] = { ...localLinks[index], title, subtitle, url, icon, featured, isDownload };
+                    showToastMessage("Tautan berhasil diperbarui!");
+                }
+            } else {
+                // Add new link
+                const newLink = {
+                    id: "link-" + Date.now(),
+                    title,
+                    subtitle,
+                    url,
+                    icon,
+                    featured,
+                    isDownload
+                };
+                localLinks.push(newLink);
+                showToastMessage("Tautan baru berhasil ditambahkan!");
+            }
+
+            clearForm();
+            renderLinksList();
+            updatePreview();
+        }
+
+        // Edit Link action
+        function editLink(id) {
+            const link = localLinks.find(l => l.id === id);
+            if (!link) return;
+
+            document.getElementById("link-id-input").value = link.id;
+            document.getElementById("link-title-input").value = link.title;
+            document.getElementById("link-subtitle-input").value = link.subtitle || "";
+            document.getElementById("link-url-input").value = link.url;
+            document.getElementById("link-icon-input").value = link.icon || "link";
+            document.getElementById("link-featured-input").checked = link.featured || false;
+            document.getElementById("link-download-input").checked = link.isDownload || false;
+
+            document.getElementById("form-heading").innerHTML = `
+                <span class="material-symbols-outlined">edit</span>
+                Edit Tautan
+            `;
+            document.getElementById("cancel-btn").classList.remove("hidden");
+        }
+
+        // Delete Link action
+        function deleteLink(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus tautan ini?")) {
+                localLinks = localLinks.filter(l => l.id !== id);
+                renderLinksList();
+                updatePreview();
+                showToastMessage("Tautan berhasil dihapus.");
+            }
+        }
+
+        // Reorder list position
+        function moveLink(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= localLinks.length) return;
+
+            // Swap items
+            const temp = localLinks[index];
+            localLinks[index] = localLinks[targetIndex];
+            localLinks[targetIndex] = temp;
+
+            renderLinksList();
+            updatePreview();
+        }
+
+        // Reset form to Add Link state
+        function clearForm() {
+            document.getElementById("link-id-input").value = "";
+            document.getElementById("link-title-input").value = "";
+            document.getElementById("link-subtitle-input").value = "";
+            document.getElementById("link-url-input").value = "";
+            document.getElementById("link-icon-input").value = "link";
+            document.getElementById("link-featured-input").checked = false;
+            document.getElementById("link-download-input").checked = false;
+
+            document.getElementById("form-heading").innerHTML = `
+                <span class="material-symbols-outlined">add_link</span>
+                Tambah Tautan Baru
+            `;
+            document.getElementById("cancel-btn").classList.add("hidden");
+        }
+
+        // Save Changes persistent to localStorage
+        function saveChanges() {
+            if (!state) return;
+            
+            // Collect Profile Info
+            localProfile.avatar = document.getElementById("profile-avatar-input").value;
+            localProfile.title = document.getElementById("profile-title-input").value;
+            localProfile.bio = document.getElementById("profile-bio-input").value;
+
+            // Save to LocalStorage
+            state.saveProfile(localProfile);
+            state.saveLinks(localLinks);
+
+            showToastMessage("Semua perubahan berhasil disimpan ke publik!");
+        }
+
+        // Show toast notification helper
+        function showToastMessage(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").textContent = message;
+            toast.style.opacity = "1";
+            setTimeout(() => {
+                toast.style.opacity = "0";
+            }, 3000);
+        }
+
+        // Handle Logout Action
+        function handleLogout() {
+            if (state) {
+                state.logoutUser();
+                window.location.href = "login.html";
+            }
+        }
+
+        // Load profile and links on load
+        document.addEventListener("DOMContentLoaded", loadData);
+    </script>
+</body>
+</html>
